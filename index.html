@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Kingdoms Battle (三国大战)</title>
+  <style>
+    /* Inline critical font - fallback if Google Fonts fails */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; color: white; font-family: sans-serif;">
+      Loading...
+    </div>
+  </div>
+  
+  <script>
+    // Error handler to show what went wrong
+    window.onerror = function(msg, url, lineNo, columnNo, error) {
+      document.getElementById('app').innerHTML = '<div style="padding: 20px; color: red; font-family: monospace;">' +
+        '<h2>Error loading game:</h2>' +
+        '<p>' + msg + '</p>' +
+        '<p>File: ' + url + '</p>' +
+        '<p>Line: ' + lineNo + '</p>' +
+        '</div>';
+      return false;
+    };
+  </script>
+  
+  <script src="js/data.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
